@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webhook Mailer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <div id="app">
+    <!-- Login Page -->
+    <div id="login-page" class="page-container">
+      <div class="login-card">
+        <h1>🔐 Webhook Mailer</h1>
+        <p class="subtitle">Enter your PIN to continue</p>
+        <form id="login-form">
+          <input type="password" id="pin-input" placeholder="Enter PIN" maxlength="8" pattern="\d*" required autofocus>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <div id="login-error" class="error-message"></div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard-page" class="page-container" style="display: none;">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>📧 Mailer</h2>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" data-page="dashboard" class="nav-item active">
+            <span class="icon">📊</span> Dashboard
+          </a>
+          <a href="#" data-page="webhooks" class="nav-item">
+            <span class="icon">🔗</span> Webhooks
+          </a>
+          <a href="#" data-page="email-parks" class="nav-item">
+            <span class="icon">✉️</span> Email Parks
+          </a>
+          <a href="#" data-page="logs" class="nav-item">
+            <span class="icon">📝</span> Delivery Logs
+          </a>
+          <a href="#" id="logout-btn" class="nav-item nav-item-bottom">
+            <span class="icon">🚪</span> Logout
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view active">
+          <h1>Dashboard</h1>
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-total-webhooks">-</div>
+              <div class="stat-label">Total Webhooks</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-active-webhooks">-</div>
+              <div class="stat-label">Active Webhooks</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-email-parks">-</div>
+              <div class="stat-label">Email Parks</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-24h-sends">-</div>
+              <div class="stat-label">Sends (24h)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value success" id="stat-24h-success">-</div>
+              <div class="stat-label">Successful (24h)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value error" id="stat-24h-failed">-</div>
+              <div class="stat-label">Failed (24h)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Webhooks View -->
+        <div id="webhooks-view" class="view">
+          <div class="view-header">
+            <h1>Webhooks</h1>
+            <button class="btn btn-primary" id="create-webhook-btn">+ Create Webhook</button>
+          </div>
+          <div id="webhooks-list" class="data-list"></div>
+        </div>
+
+        <!-- Email Parks View -->
+        <div id="email-parks-view" class="view">
+          <div class="view-header">
+            <h1>Email Parks</h1>
+            <button class="btn btn-primary" id="create-park-btn">+ Add Email Park</button>
+          </div>
+          <div id="email-parks-list" class="data-list"></div>
+        </div>
+
+        <!-- Logs View -->
+        <div id="logs-view" class="view">
+          <h1>Delivery Logs</h1>
+          <div class="filters-bar">
+            <select id="log-status-filter" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="success">Success</option>
+              <option value="failed">Failed</option>
+              <option value="partial_failed">Partial Failed</option>
+            </select>
+          </div>
+          <div id="logs-list" class="data-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="modal-overlay" class="modal-overlay"></div>
+  <div id="webhook-modal" class="modal"></div>
+  <div id="park-modal" class="modal"></div>
+  <div id="log-detail-modal" class="modal"></div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
